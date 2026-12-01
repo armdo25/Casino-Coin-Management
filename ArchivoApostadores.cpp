@@ -1,3 +1,4 @@
+#include "ConsultaApostadores.hpp"
 #include <fstream>
 #include <sstream>
 #include "ArchivoApostadores.hpp"
@@ -60,7 +61,7 @@ int cargarApostadores(string nombreArchivo, ListaApostadores& lista) {
         stringstream datoNombre(nombre);
         string palabra;
 
-        // Comprueba los numeros y que el nombre no esté en blanco.
+        // comprobar que el nombre no esté en blanco
         if (!(datoId >> id) || !(datoApuestas >> apuestas) ||
             !(datoTotal >> totalApostado) || !(datoGanancia >> ganancia) ||
             !(datoNombre >> palabra)) {
@@ -69,7 +70,7 @@ int cargarApostadores(string nombreArchivo, ListaApostadores& lista) {
             continue;
         }
 
-        // Rechaza números con caracteres sobrantes y valores no permitidos.
+        // rechazar números con caracteres sobrantes y valores no permitidos
         char extra;
 
         if ((datoId >> extra) || (datoApuestas >> extra) ||
@@ -98,9 +99,9 @@ int cargarApostadores(string nombreArchivo, ListaApostadores& lista) {
     return cargados;
 }
 
-//para guardar los registros respetando el orden actual de la lista.
-bool guardarApostadores(string nombreArchivo, ListaApostadores& lista) {
-    ofstream archivo(nombreArchivo.c_str());
+// para guardar los apostadores en el CSV en el orden actual del vector
+bool guardarApostadores(string nombreArchivo, vector<Apostador>& datos) {
+    ofstream archivo(nombreArchivo);
 
     if (!archivo.is_open()) {
         return false;
@@ -109,18 +110,14 @@ bool guardarApostadores(string nombreArchivo, ListaApostadores& lista) {
     archivo.precision(17);
     archivo << "id,nombre,apuestas,totalApostado,ganancia\n";
 
-    vector<Apostador> datos = lista.pasarAVector();
-    int cantidad = datos.size();
-
-    for (int i = 0; i < cantidad; i++) {
-        archivo << datos[i].getId() << ","
-                << datos[i].getNombre() << ","
-                << datos[i].getApuestas() << ","
-                << datos[i].getTotalApostado() << ","
-                << datos[i].getGanancia() << "\n";
+    for (Apostador& jugador : datos) {
+        archivo << jugador.getId() << ","
+                << jugador.getNombre() << ","
+                << jugador.getApuestas() << ","
+                << jugador.getTotalApostado() << ","
+                << jugador.getGanancia() << "\n";
     }
 
     archivo.close();
-
     return !archivo.fail();
 }

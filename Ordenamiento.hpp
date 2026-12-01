@@ -1,7 +1,6 @@
 /*
     La clase Ordenamiento contiene el algoritmo MergeSort y permite
-    ordenar el vector de apostadores de mayor a menor por rendimiento
-    o de menor a mayor por ID.
+    ordenar el vector de apostadores de mayor a menor por rendimiento.
 */
 
 #ifndef ORDENAMIENTO_HPP
@@ -14,12 +13,11 @@ using namespace std;
 
 class Ordenamiento {
 private:
-    void merge(vector<Apostador>&, int, int, int, bool);
-    void mergeSort(vector<Apostador>&, int, int, bool);
+    void merge(vector<Apostador>&, int, int, int);
+    void mergeSort(vector<Apostador>&, int, int);
 
 public:
     void ordenar(vector<Apostador>&);
-    void ordenarPorId(vector<Apostador>&);
 };
 
 #endif

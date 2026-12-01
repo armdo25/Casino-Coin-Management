@@ -54,3 +54,15 @@ void Apostador::mostrar() {
     cout << "Rendimiento: " << calcularRendimiento() << "%" << endl;
     cout << "Categoria: " << obtenerCategoria() << endl;
 }
+
+//hacerlo más interactivo al permitir registrar apuesta 
+bool Apostador::registrarApuesta(double monto, double resultado) {
+    if (monto <= 0 || resultado < -monto) {
+        return false;
+    }
+
+    apuestas++;
+    totalApostado += monto;
+    ganancia += resultado;
+    return true;
+}

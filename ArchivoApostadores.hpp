@@ -8,6 +8,7 @@
 #define ARCHIVO_APOSTADORES_HPP
 
 #include <string>
+#include <vector>
 #include "ListaApostadores.hpp"
 
 // Regresa la cantidad de registros cargados.
@@ -15,7 +16,7 @@
 // -2: archivo vacio o encabezado incorrecto.
 // -3: error durante la lectura.
 
-int cargarApostadores(string nombreArchivo, ListaApostadores& lista);
-bool guardarApostadores(string nombreArchivo, ListaApostadores& lista);
+int cargarApostadores(string nombreArchivo, vector<Apostador>& datos);
+bool guardarApostadores(string nombreArchivo, vector<Apostador>& datos);
 
 #endif

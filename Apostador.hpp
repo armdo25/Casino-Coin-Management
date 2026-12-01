@@ -30,6 +30,7 @@ public:
 
     double calcularRendimiento();
     string obtenerCategoria();
+    bool registrarApuesta(double monto, double resultado);
     void mostrar();
 };
 

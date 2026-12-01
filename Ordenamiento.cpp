@@ -2,30 +2,24 @@
 
 void Ordenamiento::ordenar(vector<Apostador>& apostadores) {
     if (apostadores.size() > 1) {
-        mergeSort(apostadores, 0, apostadores.size() - 1, false);
-    }
-}
-
-void Ordenamiento::ordenarPorId(vector<Apostador>& apostadores) {
-    if (apostadores.size() > 1) {
-        mergeSort(apostadores, 0, apostadores.size() - 1, true);
+        mergeSort(apostadores, 0, apostadores.size() - 1);
     }
 }
 
 void Ordenamiento::mergeSort(vector<Apostador>& apostadores,
-                            int inicio, int fin, bool porId) {
+                            int inicio, int fin) {
     if (inicio < fin) {
         int mitad = (inicio + fin) / 2;
 
-        mergeSort(apostadores, inicio, mitad, porId);
-        mergeSort(apostadores, mitad + 1, fin, porId);
+        mergeSort(apostadores, inicio, mitad);
+        mergeSort(apostadores, mitad + 1, fin);
 
-        merge(apostadores, inicio, mitad, fin, porId);
+        merge(apostadores, inicio, mitad, fin);
     }
 }
 
 void Ordenamiento::merge(vector<Apostador>& apostadores,
-                        int inicio, int mitad, int fin, bool porId) {
+                        int inicio, int mitad, int fin) {
     vector<Apostador> izquierda;
     vector<Apostador> derecha;
 
@@ -43,15 +37,9 @@ void Ordenamiento::merge(vector<Apostador>& apostadores,
     int totalIzquierda = izquierda.size();
     int totalDerecha = derecha.size();
 
-    while (i < totalIzquierda && j < totalDerecha) {
-        bool tomarIzquierda;
-
-        if (porId) {
-            tomarIzquierda = izquierda[i].getId() <= derecha[j].getId();
-        } else {
-            tomarIzquierda = izquierda[i].calcularRendimiento() >=
-                             derecha[j].calcularRendimiento();
-        }
+     while (i < totalIzquierda && j < totalDerecha) {
+        bool tomarIzquierda = izquierda[i].calcularRendimiento() >=
+                              derecha[j].calcularRendimiento();
 
         if (tomarIzquierda) {
             apostadores[k] = izquierda[i];
@@ -63,6 +51,7 @@ void Ordenamiento::merge(vector<Apostador>& apostadores,
 
         k++;
     }
+
 
     while (i < totalIzquierda) {
         apostadores[k] = izquierda[i];
