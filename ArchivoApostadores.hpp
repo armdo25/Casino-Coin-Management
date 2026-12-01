@@ -9,14 +9,9 @@
 
 #include <string>
 #include <vector>
-#include "ListaApostadores.hpp"
+#include "Apostador.hpp"
 
-// Regresa la cantidad de registros cargados.
-// -1: no se pudo abrir el archivo.
-// -2: archivo vacio o encabezado incorrecto.
-// -3: error durante la lectura.
-
-int cargarApostadores(string nombreArchivo, vector<Apostador>& datos);
-bool guardarApostadores(string nombreArchivo, vector<Apostador>& datos);
+int cargarApostadores(std::string nombreArchivo, std::vector<Apostador>& datos);
+bool guardarApostadores(std::string nombreArchivo, std::vector<Apostador>& datos);
 
 #endif

@@ -3,7 +3,8 @@
 #include <sstream>
 #include "ArchivoApostadores.hpp"
 
-int cargarApostadores(string nombreArchivo, ListaApostadores& lista) {
+int cargarApostadores(string nombreArchivo, vector<Apostador>& datos) {    
+    
     ifstream archivo(nombreArchivo.c_str());
 
     if (!archivo.is_open()) {
@@ -81,14 +82,13 @@ int cargarApostadores(string nombreArchivo, ListaApostadores& lista) {
             continue;
         }
 
-        if (lista.buscarPorId(id) != 0) {
+        if (buscarPorId(datos, id) != -1) {
             cout << "Linea " << numeroLinea
                  << ": ID repetido. Se omite." << endl;
             continue;
         }
 
-        lista.agregar(Apostador(id, nombre, apuestas,
-                                totalApostado, ganancia));
+        datos.push_back(Apostador(id, nombre, apuestas, totalApostado, ganancia));
         cargados++;
     }
 
