@@ -121,7 +121,7 @@ Al ejecutar el programa aparece un menú parecido al siguiente:
 
 En el avance 1, los datos de los apostadores se encontraban guardados directamente en el programa. O sea, cada apostador tiene un ID, nombre, cantidad de apuestas, dinero apostado y su ganancia o pérdida. Por lo tanto, la entrada que realizaba el usuario es principalmente la opción del menú, ingresando un número del 1 al 5 dependiendo de lo que quiera hacer.
 
-Para el avance 2, prácticamente todo funciona de igual manera a excepción del manejo de los datos de los apostadores, que antes se manejaban principalmente desde el main, pero ahora se consultan desde el archivo .csv. Para el avance 3 se mantiene el archivo `apostadores.csv` con este encabezado: csv, id,nombre,apuestas,totalApostado,ganancia.
+Para el avance 2, prácticamente todo funciona de igual manera a excepción del manejo de los datos de los apostadores, que antes se manejaban principalmente desde el main, pero ahora se consultan desde el archivo .csv. Para el avance 3 se mantiene el archivo `apostadores.csv` con este encabezado: id,nombre,apuestas,totalApostado,ganancia.
 
 
 
