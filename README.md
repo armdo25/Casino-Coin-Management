@@ -1,14 +1,10 @@
 # Casino-Coin-Management
 
-Casino Coin Management es una herramienta que continúa mi proyecto anterior de apuestas deportivas en C++. En esta proyecto se busca aprovechar los datos de los apostadores para poder organizarlos y analizar su rendimiento.
+Casino Coin Management que continúa mi proyecto anterior de apuestas deportivas en C++. Este management permite registrar apostadores y consultar su rendimiento. Cada jugador tiene un ID, nombre, número de apuestas, total apostado y ganancia o pérdida neta. Con esos datos el programa calcula su rendimiento y permite ordenar a los jugadores de mayor a menor con Merge Sort.
 
-El programa guarda información de diferentes apostadores, como su nombre, número de apuestas, dinero total apostado y ganancia o pérdida. A partir de estos datos se calcula su rendimiento y se utiliza un algoritmo de ordenamiento para acomodarlos de mayor a menor.
+En la versión final, el usuario puede dar de alta a un jugador desde el menú y registrar nuevas apuestas. Si solo conoce su nombre, puede buscarlo y consultar su ID. Los datos se cargan desde `apostadores.csv` al iniciar y los cambios se guardan con la opción 6.
 
-También se hace una clasificación sencilla entre apostadores comunes y profesionales, osea, ara este proyecto se considera profesional a un apostador que tenga mínimo 10 apuestas registradas y que tenga un rendimiento positivo. Esta regla solamente se usa para la simulación del proyecto.
-
-Para la entrega final quiero que el programa permita cargar los datos de los apostadores desde un archivo, organizarlos, consultar su informacion y guardar los datos cuando sea necesario.
-
-En el segundo avance se implementó el almacenamiento en una lista enlazada, la lectura de archivos y las consultas. Ahora, en el tercer avance se agregó el guardado de archivos y un índice ordenado por ID para realizar búsquedas binarias. También se corrigieron los errores de compilación y se agregaron validaciones para los datos del archivo y las entradas del menú.
+Para esta simulación, un apostador se clasifica como profesional cuando tiene al menos 10 apuestas y un rendimiento positivo. Los demás se clasifican como comunes.
 
 # Descripción del avance 1
 
@@ -99,7 +95,8 @@ También se comprueba que los IDs sean positivos y se muestran mensajes cuando u
 Para compilar el programa se utiliza:
 
 ```text
-g++ main.cpp Apostador.cpp Ordenamiento.cpp ListaApostadores.cpp ArchivoApostadores.cpp IndiceApostadores.cpp -o casino
+g++ -std=c++11 -Wall -Wextra -pedantic main.cpp Apostador.cpp Ordenamiento.cpp ArchivoApostadores.cpp ConsultaApostadores.cpp -o casino
+./casino
 ```
 
 
@@ -114,6 +111,9 @@ Al ejecutar el programa aparece un menú parecido al siguiente:
 5. Buscar apostador por ID
 6. Guardar datos en apostadores.csv
 7. Salir
+8. Registrar apostador
+9. Registrar apuesta
+10. Buscar apostador por nombre
 ```
 
 
@@ -214,6 +214,25 @@ Una inserción individual con `push_back` puede costar O(n) cuando se amplía la
 
 La lista ocupa O(n) de memoria. El índice conserva copias de los registros y ocupa O(n) adicional y los vectores temporales de ordenamiento y guardado también requieren O(n).
 
+### Complejidad de la versión final y del programa completo
+
+En la versión final, los apostadores se almacenan en un solo vector. En la tabla, n representa la cantidad de jugadores y se consideran registros de tamaño acotado. Para el caso promedio de la búsqueda por ID, se supone que el jugador puede estar en cualquier posición con la misma probabilidad.
+
+| Operación | Mejor caso | Caso promedio | Peor caso |
+|---|---|---|---|
+| Cargar n jugadores con IDs distintos desde el CSV | O(n²) | O(n²) | O(n²) |
+| Registrar un jugador con ID nuevo | O(n) | O(n) | O(n) |
+| Buscar un jugador por ID | O(1) | O(n) | O(n) |
+| Registrar una apuesta en un jugador existente | O(1) | O(n) | O(n) |
+| Mostrar todos, filtrar por categoría o buscar todas las coincidencias por nombre | O(n) | O(n) | O(n) |
+| Ordenar por rendimiento con Merge Sort y mostrar el resultado | O(n log n) | O(n log n) | O(n log n) |
+| Guardar los jugadores en el CSV | O(n) | O(n) | O(n) |
+
+La carga de n jugadores con IDs distintos cuesta O(n²) porque, antes de agregar cada jugador, se revisan los IDs que ya están en el vector. Para el primero se hacen cero comparaciones, para el segundo una y para el último n − 1. Por esa misma razón, dar de alta a un jugador nuevo cuesta O(n), aunque insertarlo al final del vector tenga un costo amortizado de O(1).
+
+Al registrar una apuesta, el costo depende de encontrar al jugador por ID. Una vez localizado, actualizar su número de apuestas, total apostado y ganancia cuesta O(1). El vector principal ocupa O(n) de memoria. Merge Sort utiliza O(n) de espacio auxiliar y el guardado requiere O(1) de espacio adicional porque recorre directamente el vector.
+
+La complejidad total depende de las opciones que use el usuario. Por ejemplo, en una sesión que carga n jugadores distintos, los ordena por rendimiento, guarda el CSV y sale, el tiempo total es O(n² + n log n + n), que se simplifica a O(n²). La carga es la operación de mayor costo en ese recorrido. Si durante la sesión también se hacen q consultas por nombre sobre esos mismos n jugadores, se agrega O(qn) y el total queda en O(n² + qn).
 
 ## SICT0302: Toma decisiones
 
@@ -230,6 +249,12 @@ Revisión de la decisión en el avance 3: en el avance 2, la selección de la li
 Buscar por ID en la lista requiere O(n) en promedio y en el peor caso. Por eso en el avance 3 se agregó un vector ordenado por ID para aplicar búsqueda binaria con costo O(log n). La lista mantiene los registros y el orden utilizado para mostrarlos y guardarlos. Adicionalmente, el índice mantiene copias ordenadas por ID y se utiliza para las consultas del menú. Ordenar la lista por rendimiento no modifica ese índice.
 
 Esta decisión requiere O(n) adicional de memoria y O(n log n) para preparar el índice. Se aprovecha que los registros se cargan una vez y después se consultan varias veces. Además, un vector como almacenamiento principal también sería una alternativa válida para las operaciones actuales. Vale recalcar que se conserva la lista para dar continuidad al avance 2 y utilizar sus operaciones con nodos, reconociendo que no es la mejor estructura por sí sola para búsquedas frecuentes.
+
+### Decisión para la entrega final
+
+Elegí un `vector<Apostador>` como estructura principal porque las operaciones del menú consisten en agregar jugadores al final, recorrerlos para consultar sus datos, actualizar una apuesta y ordenarlos por rendimiento. El vector crece conforme se registran jugadores y permite aplicar Merge Sort directamente.
+
+En el avance 3, una lista almacenaba los jugadores y un índice guardaba otra copia de cada uno para buscarlos por ID en O(log n). Al agregar la opción de registrar apuestas, esa decisión implicaba actualizar ambas copias para que la consulta mostrara los datos correctos, lo cual resultaba muy rebuscado. Ahora con el vector la búsqueda por ID cuesta O(n) en el peor caso, pero cada jugador se actualiza en un solo lugar. Para este proyecto elegí aceptar ese recorrido porque el registro que modifico es el mismo que después consulto y guardo.
 
 
 ## SICT0303: Implementa acciones científicas
@@ -267,3 +292,15 @@ Se conserva el orden actual de la lista. El índice por ID no se utiliza para gu
 Después de cerrar el archivo se consulta `fail()` para detectar errores y el programa solo muestra el mensaje de guardado exitoso cuando la función devuelve `true`.
 
 El guardado se ejecuta al seleccionar la opción 6, ya que esto nos permite conservar el resultado del ordenamiento entre ejecuciones. Por último, como nota importante: la escritura se realiza directamente sobre el archivo original.
+
+### Escritura desde la estructura dinámica en la versión final
+
+Al seleccionar la opción 6, `guardarApostadores` recibe el vector principal por referencia y recorre sus elementos. Primero escribe el encabezado de `apostadores.csv` y después guarda el ID, nombre, número de apuestas, total apostado y ganancia de cada jugador. El recorrido conserva el orden actual del vector y al cerrar el archivo se comprueba si la escritura terminó correctamente.
+
+## SEG0701 · Utilidad para el usuario final
+
+El usuario puede registrar a un jugador y actualizar sus datos sin editar el CSV a mano. Por ejemplo, si recuerda el nombre del jugador, la opción 10 le permite encontrarlo. Si dos jugadores comparten nombre, se muestran ambos con sus IDs. Con el ID correcto, la opción 9 registra la apuesta, actualiza los acumulados y muestra el nuevo rendimiento. La omisión de estas funcionalidades para el usuario final en avances previos se debía a que el proyecto anterior, del cual este es una "continuación" enfocada al manejo o gestión, ya incluía esas y demás opciones de registro o actualización enfocada más en sistema CRUD. 
+
+### Prueba de funcionamiento
+
+Como prueba registré un jugador con mi nombre desde el menú, lo busqué por nombre y usé su ID para agregar una apuesta de $100 con una pérdida de $20. El programa mostró 1 apuesta, $100 apostados, una ganancia neta de −$20 y un rendimiento de −20 %. Después guardé con la opción 6, salí y volví a ejecutar el programa. Al buscar el mismo ID, se conservaron los cuatro valores.
